@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regex Game World</title>
+<meta name="description" content="Learn Python regular expressions by watching (and calling) every move of the matching engine.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='26' fill='%238fd9b9' stroke='%233d3561' stroke-width='4'/%3E%3Ctext x='32' y='44' font-size='28' font-weight='900' text-anchor='middle' fill='%233d3561' font-family='monospace'%3E.*%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-skin="palace">
+<svg id="gdefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+<div id="wrap">
+  <div id="shake">
+    <div id="stage">
+      <svg id="bg" class="layer" width="1280" height="720" viewBox="0 0 1280 720"></svg>
+      <svg id="decor" class="layer" width="1280" height="720" viewBox="0 0 1280 720"></svg>
+      <svg id="frames" class="layer" width="1280" height="720" viewBox="0 0 1280 720"></svg>
+      <div id="startpost"></div>
+      <div id="pieces"></div>
+      <div id="chest"></div>
+      <div id="startflag"><span>q1</span></div>
+      <div id="feed"></div>
+      <svg id="beams" class="layer" width="1280" height="720" viewBox="0 0 1280 720"></svg>
+      <div id="tiles"></div>
+      <div id="fx"></div>
+      <svg id="fx-over" class="layer" width="1280" height="720" viewBox="0 0 1280 720"></svg>
+    </div>
+  </div>
+  <div id="hud">
+    <div id="plaque" class="hud"></div>
+    <button id="blueprint" class="hud" title="Open the Code Map (M)"></button>
+    <div id="hearts" class="hud"></div>
+  </div>
+  <div id="controls" hidden>
+    <button class="small icon" id="backBtn" title="Step back (←)">◀</button>
+    <button class="small icon" id="playBtn" title="Play / pause (Space)">▶</button>
+    <button class="small icon" id="fwdBtn" title="Step forward (→)">▶|</button>
+    <select id="speedSel" title="Speed"><option value="0.5">0.5x</option><option value="1">1x</option><option value="2">2x</option><option value="4">4x</option></select>
+    <span id="combo"></span>
+  </div>
+  <div id="util">
+    <button class="small" id="mapCodeBtn" title="Code Map (M)"><b>{ }</b> Code Map</button>
+    <button class="small icon" id="soundBtn" title="Sound on/off">♪</button>
+    <button class="small" id="skinBtn">Style</button>
+    <button class="small" id="menuBtn">Menu</button>
+  </div>
+  <div id="side" hidden></div>
+  <div id="narr"></div>
+  <div id="call" hidden></div>
+  <div id="dock" hidden></div>
+  <div id="panel" hidden></div>
+  <aside id="codemap" aria-hidden="true"></aside>
+  <div id="toasts"></div>
+</div>
+<noscript><p style="padding:20px">Regex Game World needs JavaScript.</p></noscript>
+<script src="data/levels.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/codex.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
