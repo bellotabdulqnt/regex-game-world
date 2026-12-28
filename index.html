@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Regex Game World</title>
 <meta name="description" content="Learn Python regular expressions by watching (and calling) every move of the matching engine.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='26' fill='%238fd9b9' stroke='%233d3561' stroke-width='4'/%3E%3Ctext x='32' y='44' font-size='28' font-weight='900' text-anchor='middle' fill='%233d3561' font-family='monospace'%3E.*%3C/text%3E%3C/svg%3E">
@@ -10,6 +10,7 @@
 </head>
 <body data-skin="palace">
 <svg id="gdefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+<div id="viewport">
 <div id="wrap">
   <div id="shake">
     <div id="stage">
@@ -53,6 +54,8 @@
   <aside id="codemap" aria-hidden="true"></aside>
   <div id="toasts"></div>
 </div>
+</div>
+<div id="rotate" hidden><div><b>Turn your phone sideways</b><br>Regex Game World is a wide-screen game.<br><button class="small" id="rotateOk">Play anyway</button></div></div>
 <noscript><p style="padding:20px">Regex Game World needs JavaScript.</p></noscript>
 <script src="data/levels.js"></script>
 <script src="js/engine.js"></script>

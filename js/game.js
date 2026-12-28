@@ -29,11 +29,17 @@
   const dur = ms => (G.reduce ? Math.min(ms, 350) : ms) / G.speed;
 
   function fit() {
-    const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    // Measure the real screen, not the page: the 1280px board must never set the page width.
+    const de = document.documentElement, vv = window.visualViewport;
+    const vw = Math.min(de.clientWidth || innerWidth, vv ? vv.width * vv.scale : Infinity);
+    const vh = Math.min(de.clientHeight || innerHeight, vv ? vv.height * vv.scale : Infinity);
+    const s = Math.min(vw / 1280, vh / 720);
     const w = $("#wrap");
     w.style.transform = `scale(${s})`;
-    w.style.left = `${(window.innerWidth - 1280 * s) / 2}px`;
-    w.style.top = `${(window.innerHeight - 720 * s) / 2}px`;
+    w.style.left = `${(vw - 1280 * s) / 2}px`;
+    w.style.top = `${(vh - 720 * s) / 2}px`;
+    const touch = matchMedia("(pointer: coarse)").matches;
+    $("#rotate").hidden = !(touch && vh > vw && !G.rotateOk);
   }
 
   // ---------- helpers ----------
@@ -1213,6 +1219,9 @@
   // ======================================================================
   function drawSoundBtn() { $("#soundBtn").textContent = Sound.prefs.muted ? "✕♪" : "♪"; $("#soundBtn").classList.toggle("on", !Sound.prefs.muted); }
   window.addEventListener("resize", fit);
+  window.addEventListener("orientationchange", () => setTimeout(fit, 200));
+  if (window.visualViewport) visualViewport.addEventListener("resize", fit);
+  $("#rotateOk").onclick = () => { G.rotateOk = true; fit(); };
   document.addEventListener("pointerdown", () => { if (Sound.init() && Sound.prefs.music > 0) Sound.startMusic(); }, { once: true });
   $("#skinBtn").onclick = () => { G.skin = G.skin === "palace" ? "hose" : "palace"; store.set("skin", G.skin); applySkin(); Sound.play("click"); };
   $("#menuBtn").onclick = () => { Sound.play("click"); closeCodeMap(); stop(); G.mode === "round" ? showWorld(G.round.world) : G.mode === "build" ? showWorkshop() : showMap(); };
